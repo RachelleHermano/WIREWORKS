@@ -16,38 +16,139 @@
 <body>
 
   <!-- LOGIN VIEW -->
-  <div id="loginPage" class="login-page">
-    <form id="loginForm" class="login-card" novalidate>
-      <div class="login-head">
-        <span class="logo-w lg" aria-hidden="true">W</span>
-        <div>
-          <h1>WireWorks</h1>
-          <p class="tagline">Low-voltage wire fault detection</p>
+<div id="loginPage" class="login-page">
+
+  <div class="login-layout">
+
+    <!-- LEFT BRANDING PANEL -->
+    <section class="login-brand">
+
+      <div class="brand-logo">
+        <div class="logo-icon">W</div>
+        <h1>Wire<span>Works</span></h1>
+      </div>
+
+      <p class="brand-tagline">
+        MONITOR <span>•</span> DETECT <span>•</span> MAINTAIN
+      </p>
+
+      <div class="brand-message">
+        <h2>Smart Wire Monitoring<br>
+          for a More Connected Tomorrow.</h2>
+        <p>
+          An IoT-enabled system for monitoring low-voltage
+          wire connections and identifying faults efficiently.
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <span>⌁</span>
+          <div>
+            <strong>Real-Time Monitoring</strong>
+            <small>Monitor wire conditions</small>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span>⬡</span>
+          <div>
+            <strong>Fault Detection</strong>
+            <small>Identify wire discontinuities</small>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span>♧</span>
+          <div>
+            <strong>Email Notifications</strong>
+            <small>Receive fault alerts</small>
+          </div>
         </div>
       </div>
 
-      <label for="username">Username</label>
-      <input id="username" required placeholder="Enter username" autocomplete="username">
+      <p class="brand-footer">
+        INTELLIGENT WIRE MONITORING SYSTEM
+      </p>
 
-      <label for="password">Password</label>
-      <input id="password" type="password" required placeholder="Enter password" autocomplete="current-password">
+    </section>
 
-      <button type="submit" class="wide">Sign in</button>
-      <p id="loginError" class="error" role="alert"></p>
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="login-panel">
 
-      <details>
-        <summary>Demo accounts</summary>
-        Admin: <span class="mono">admin</span> / <span class="mono">admin123</span><br>
-        System Management: <span class="mono">staff</span> / <span class="mono">staff123</span><br>
-        Technician: <span class="mono">technician</span> / <span class="mono">tech123</span>
-        <div class="demo-fills">
-          <button type="button" class="demo-chip" data-fill="admin">Admin</button>
-          <button type="button" class="demo-chip" data-fill="staff">System Management</button>
-          <button type="button" class="demo-chip" data-fill="technician">Technician</button>
+      <form id="loginForm" class="login-card" novalidate>
+
+        <div class="login-icon">♙</div>
+
+        <h2>Welcome Back!</h2>
+        <p class="login-subtitle">
+          Sign in to access your WireWorks account
+        </p>
+
+        <div class="login-divider"></div>
+
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <span>♙</span>
+          <input id="username" required
+            placeholder="Enter your username"
+            autocomplete="username">
         </div>
-      </details>
-    </form>
+
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span>♧</span>
+          <input id="password" type="password" required
+            placeholder="Enter your password"
+            autocomplete="current-password">
+          <button type="button" id="togglePassword"
+            class="password-toggle">Show</button>
+        </div>
+
+        <label for="roleSelect">Select Your Role</label>
+        <select id="roleSelect" required>
+          <option value="Admin">Admin / Owner</option>
+          <option value="System Management">
+            System Maintenance Staff
+          </option>
+          <option value="Technician">Wire Technician</option>
+        </select>
+
+        <button type="submit" class="wide login-button">
+          Sign In to WireWorks →
+        </button>
+
+        <p id="loginError" class="error" role="alert"></p>
+
+        <div class="login-bottom">
+          <span>WIREWORKS SYSTEM</span>
+          <span>VERSION 1.0</span>
+        </div>
+
+        <!-- DEMO ACCOUNTS -->
+        <details class="demo-accounts">
+          <summary>Demo accounts</summary>
+
+          Admin: admin / admin123<br>
+          System Management: staff / staff123<br>
+          Technician: technician / tech123
+
+          <div class="demo-fills">
+            <button type="button" class="demo-chip"
+              data-fill="admin">Admin</button>
+            <button type="button" class="demo-chip"
+              data-fill="staff">Maintenance</button>
+            <button type="button" class="demo-chip"
+              data-fill="technician">Technician</button>
+          </div>
+        </details>
+
+      </form>
+
+    </section>
+
   </div>
+</div>
 
   <!-- DASHBOARD VIEW -->
   <div id="dashboardPage" class="hidden">
