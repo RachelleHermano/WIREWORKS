@@ -247,6 +247,7 @@ document.querySelectorAll("[data-fill]").forEach(btn => {
     if (!acc) return;
     $("username").value = key;
     $("password").value = acc.password;
+    $("roleSelect").value = acc.role;
     loginError.textContent = "";
   });
 });
@@ -257,10 +258,17 @@ loginForm.addEventListener("submit", event => {
   const password = $("password").value;
   const account = accounts[username];
 
-  if (!account || account.password !== password) {
+ if (!account || account.password !== password) {
     loginError.textContent = "Invalid username or password.";
     return;
-  }
+}
+
+const selectedRole = $("roleSelect").value;
+
+if (account.role !== selectedRole) {
+    loginError.textContent = "The selected role does not match your account.";
+    return;
+}
 
   currentUser = { username, role: account.role };
   faultsOnlyFilter = false;
@@ -1242,3 +1250,18 @@ function exportHistory(faultsOnly) {
 
 exportLogBtn.addEventListener("click", () => exportHistory(false));
 exportFaultBtn.addEventListener("click", () => exportHistory(true));
+const togglePassword = document.getElementById("togglePassword");
+
+if (togglePassword) {
+    togglePassword.addEventListener("click", () => {
+        const password = document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            togglePassword.textContent = "Hide";
+        } else {
+            password.type = "password";
+            togglePassword.textContent = "Show";
+        }
+    });
+}
